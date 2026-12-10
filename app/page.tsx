@@ -1,8 +1,10 @@
 "use client"
-import { useChat } from "ai/react"
+import { useChat } from "@ai-sdk/react"
+import { useState } from "react"
 
 export default function Chat() {
-  const { messages, input, handleInputChange, handleSubmit } = useChat()
+  const [input, setInput] = useState("")
+  const { messages, sendMessage } = useChat()
 
   return (
     <main className="bg-gray-900 text-white">
@@ -26,19 +28,27 @@ export default function Chat() {
               ) : (
                 <span className="font-semibold mr-1">Llama:</span>
               )}
-              {m.content}
+              {m.parts.map((part, i) =>
+                part.type === "text" ? (
+                  <span key={`${m.id}-${i}`}>{part.text}</span>
+                ) : null
+              )}
             </div>
           </div>
         ))}
 
         <form
-          onSubmit={handleSubmit}
+          onSubmit={(event) => {
+            event.preventDefault()
+            sendMessage({ text: input })
+            setInput("")
+          }}
           className="flex items-start justify-center">
           <input
             className="rounded-full p-4 w-full border-2 border-gray-700 bg-gray-800 fixed bottom-10 left-0 right-0 z-10 m-auto max-w-xs md:max-w-2xl placeholder:text-sm text-white"
             value={input}
             placeholder="Say something..."
-            onChange={handleInputChange}
+            onChange={(event) => setInput(event.target.value)}
           />
         </form>
       </div>
