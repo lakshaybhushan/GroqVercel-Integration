@@ -1,4 +1,5 @@
 import "./globals.css"
+import type { ReactNode } from "react"
 import { Figtree } from "next/font/google"
 
 const figtree = Figtree({ subsets: ["latin"] })
@@ -11,7 +12,7 @@ export const metadata = {
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return (
     <html lang="en">
